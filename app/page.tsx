@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa";
 import { GiPartyPopper } from "react-icons/gi";
 import { IoSparkles } from "react-icons/io5";
+import { MdOutlineDangerous } from "react-icons/md";
 
 const SECRET = "top boy";
 
@@ -158,7 +159,7 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
     : "babe. BABE. you know this one";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1a0533] via-[#2d0a4e] to-[#0d0221] flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-br from-[#1a0533] via-[#2d0a4e] to-[#0d0221] flex items-center justify-center p-4 relative overflow-hidden">
       {stars.map((s, i) => (
         <div
           key={i}
@@ -202,7 +203,7 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
 
         <button
           onClick={handleSubmit}
-          className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-pink-500/25 text-lg flex items-center justify-center gap-2"
+          className="w-full bg-linear-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-pink-500/25 text-lg flex items-center justify-center gap-2"
         >
           <FiUnlock size={18} />
           unlock
@@ -214,6 +215,70 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
           </p>
         )}
       </div>
+    </div>
+  );
+}
+
+// ── Omni-Man Card ─────────────────────────────────────────────────────────────
+
+function OmniManCard() {
+  const [revealed, setRevealed] = useState(false);
+
+  if (!revealed) {
+    return (
+      <div className="rounded-2xl border-2 border-dashed border-red-800/50 bg-zinc-950/80 p-8 text-center mb-5 animate-popIn" style={{ animationDelay: "0.55s" }}>
+        <MdOutlineDangerous size={36} className="text-red-600 mx-auto mb-3" />
+        <p className="text-red-500 font-black text-xs uppercase tracking-widest mb-1">
+          ⚠ classified transmission ⚠
+        </p>
+        <p className="text-zinc-500 text-sm mb-5">
+          incoming message from Nolan Grayson.<br />
+          you probably don&apos;t want to open this.
+        </p>
+        <button
+          onClick={() => setRevealed(true)}
+          className="bg-red-700 hover:bg-red-600 active:scale-95 text-white font-black py-3 px-8 rounded-xl transition-all hover:scale-105 shadow-lg shadow-red-900/50"
+        >
+          open anyway
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-linear-to-br from-red-950 to-zinc-900 border border-red-800/60 rounded-2xl p-6 text-left shadow-xl mb-5 animate-popIn" style={{ animationDelay: "0s" }}>
+      {/* live indicator */}
+      <div className="flex items-center gap-2 bg-red-900/30 border border-red-800/40 rounded-lg px-3 py-2 mb-5">
+        <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
+        <p className="text-red-400 font-black text-xs uppercase tracking-widest">
+          live transmission · omni-man
+        </p>
+      </div>
+
+      {/* setup */}
+      <p className="text-zinc-400 text-sm italic mb-4">
+        your boyfriend, when asked if he&apos;d ever leave you for someone else:
+      </p>
+
+      <FaQuoteLeft size={18} className="text-red-700 mb-2" />
+      <blockquote className="text-white text-base sm:text-lg font-semibold leading-relaxed pl-4 border-l-4 border-red-600 mb-2">
+        Sure. I was happy. For a time. But I&apos;m loyal to Viltrum, not this
+        pathetic excuse for a civilization.
+      </blockquote>
+      <p className="text-zinc-600 text-xs pl-4 mb-5 italic">
+        *immediately punches through 3 skyscrapers and flies off*
+      </p>
+
+      {/* translation */}
+      <div className="bg-white/5 border border-white/10 rounded-xl p-4 mb-5">
+        <p className="text-zinc-500 text-xs font-black uppercase tracking-widest mb-1">
+          translation for normal people:
+        </p>
+        <p className="text-green-400 text-sm font-semibold">
+          &quot;i&apos;d stay loyal to you obviously. you&apos;re basically my Viltrum.&quot; 💚
+        </p>
+      </div>
+
     </div>
   );
 }
@@ -237,7 +302,7 @@ function BirthdayReveal() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-rose-50 to-purple-100 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-br from-pink-100 via-rose-50 to-purple-100 relative overflow-hidden">
       <Confetti />
       <FloatingHearts />
 
@@ -256,7 +321,7 @@ function BirthdayReveal() {
         {/* heading */}
         <div className="mb-8 animate-popIn" style={{ animationDelay: "0.1s" }}>
           <h1 className="gradient-text text-6xl sm:text-8xl font-black leading-none tracking-tight mb-5">
-            HAPPY<br />BIRTHDAY!!!
+            HAPPY<br />BIRTHDAY ADENIYI!!!
           </h1>
           <div className="flex items-center justify-center gap-3 text-4xl text-rose-400">
             <FaBirthdayCake />
@@ -288,7 +353,7 @@ function BirthdayReveal() {
 
         {/* top boy award */}
         <div
-          className="bg-gradient-to-r from-amber-400 to-yellow-300 rounded-2xl p-6 text-left shadow-lg mb-5 animate-popIn"
+          className="bg-linear-to-r from-amber-400 to-yellow-300 rounded-2xl p-6 text-left shadow-lg mb-5 animate-popIn"
           style={{ animationDelay: "0.4s" }}
         >
           <div className="flex items-center gap-4 mb-3">
@@ -308,30 +373,7 @@ function BirthdayReveal() {
         </div>
 
         {/* omni-man card */}
-        <div
-          className="bg-gradient-to-br from-red-950 to-zinc-900 border border-red-800/60 rounded-2xl p-6 text-left shadow-xl mb-5 animate-popIn"
-          style={{ animationDelay: "0.55s" }}
-        >
-          <div className="flex items-center gap-3 mb-5">
-            <div className="bg-red-600 rounded-full p-2">
-              <FaStar size={20} className="text-yellow-300" />
-            </div>
-            <div>
-              <p className="text-red-400 font-black text-xs uppercase tracking-widest">
-                Omni-Man wisdom
-              </p>
-              <p className="text-zinc-500 text-xs">a word from Nolan Grayson</p>
-            </div>
-          </div>
-          <FaQuoteLeft size={20} className="text-red-700 mb-3" />
-          <blockquote className="text-white text-base sm:text-lg font-semibold leading-relaxed mb-4 pl-4 border-l-4 border-red-600">
-            Sure. I was happy. For a time. But I&apos;m loyal to Viltrum, not this
-            pathetic excuse for a civilization.
-          </blockquote>
-          <p className="text-zinc-500 text-xs">
-            — Omni-Man, basically your boyfriend if asked if he&apos;d ever leave you
-          </p>
-        </div>
+        <OmniManCard />
 
         {/* birthday facts */}
         <div
@@ -353,7 +395,7 @@ function BirthdayReveal() {
 
         {/* final message */}
         <div
-          className="bg-gradient-to-br from-rose-400 to-pink-600 rounded-3xl p-8 sm:p-10 text-white shadow-2xl animate-popIn"
+          className="bg-linear-to-br from-rose-400 to-pink-600 rounded-3xl p-8 sm:p-10 text-white shadow-2xl animate-popIn"
           style={{ animationDelay: "0.85s" }}
         >
           <FaEnvelopeOpenText size={52} className="mx-auto mb-5 opacity-90" />
